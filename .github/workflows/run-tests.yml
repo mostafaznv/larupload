@@ -21,6 +21,9 @@ jobs:
         imagemagick: [im-7.1.2-36_aom-3.13.3_heif-1.23.7_jxl-0.13.0] # IMEI release tag
         coverage: [none]
         dependency-version: [prefer-stable]
+        exclude:
+          - php: 8.6
+            laravel: '12.*'
         include:
           - laravel: 12.*
             testbench: 10.*
