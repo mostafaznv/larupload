@@ -56,10 +56,12 @@ jobs:
           magick -version
 
       - name: Install Imagick PHP extension with PIE
+        env:
+          IMAGICK_PACKAGE: ${{ matrix.php == '8.6' && 'imagick/imagick:dev-master' || 'imagick/imagick' }}
         run: |
-          sudo pie install imagick/imagick \
+          sudo pie install "$IMAGICK_PACKAGE" \
             --with-php-config="$(command -v php-config)" \
-            --with-imagick=/opt/imei
+            --with-imagick=/opt/imei || { cat /tmp/pie_make_output_*; exit 1; }
           php --ri imagick
 
       - name: Cache dependencies
