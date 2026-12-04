@@ -16,11 +16,14 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-latest]
-        php: [8.3, 8.4, 8.5]
+        php: [8.3, 8.4, 8.5, 8.6]
         laravel: ['12.*', '13.*']
         imagemagick: [im-7.1.2-36_aom-3.13.3_heif-1.23.7_jxl-0.13.0] # IMEI release tag
         coverage: [none]
         dependency-version: [prefer-stable]
+        exclude:
+          - php: 8.6
+            laravel: '12.*'
         include:
           - laravel: 12.*
             testbench: 10.*
@@ -56,10 +59,12 @@ jobs:
           magick -version
 
       - name: Install Imagick PHP extension with PIE
+        env:
+          IMAGICK_PACKAGE: ${{ matrix.php == '8.6' && 'imagick/imagick:dev-master' || 'imagick/imagick' }}
         run: |
-          sudo pie install imagick/imagick \
+          sudo pie install "$IMAGICK_PACKAGE" \
             --with-php-config="$(command -v php-config)" \
-            --with-imagick=/opt/imei
+            --with-imagick=/opt/imei || { cat /tmp/pie_make_output_*; exit 1; }
           php --ri imagick
 
       - name: Cache dependencies
