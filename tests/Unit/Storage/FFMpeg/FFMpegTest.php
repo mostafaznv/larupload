@@ -501,8 +501,9 @@ it('will throw error on process timeout', function () {
     $fileName = 'stream.m3u8';
 
     $styles = [
-        StreamStyle::make('lq', 400, 300, new X264, LaruploadMediaStyle::SCALE_HEIGHT),
-        StreamStyle::make('mq', 500, 400, new X264, LaruploadMediaStyle::SCALE_HEIGHT),
+        StreamStyle::make('lq', 400, 300, new X264),
+        StreamStyle::make('mq', 500, 400, new X264),
+        StreamStyle::make('hq', 1280, 720, new X264),
     ];
 
 
